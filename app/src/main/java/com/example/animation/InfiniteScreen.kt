@@ -57,23 +57,27 @@ fun InfiniteScreen() {
 fun DotsLoading() {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
 
+        //Starting of each dot in ms
         val delays = listOf(0, 150, 300)
 
         delays.forEach { d ->
 
             val infinite = rememberInfiniteTransition()
 
+            // Animate a float scale (grow-shrink)
             val scale by infinite.animateFloat(
                 initialValue = 0.5f,
                 targetValue = 1.2f,
                 animationSpec = infiniteRepeatable(animation = tween(600, delayMillis = d), repeatMode = RepeatMode.Reverse)
             )
 
-            Box(modifier = Modifier
-                .size((12 * scale).dp)
-                .clip(CircleShape)
-                .background(Color(0xFF7C4DFF))
-                .padding(6.dp))
+            Spacer(
+                modifier = Modifier
+                    .size((12 * scale).dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFF7C4DFF))
+            )
+
 
             Spacer(modifier = Modifier.width(8.dp))
         }

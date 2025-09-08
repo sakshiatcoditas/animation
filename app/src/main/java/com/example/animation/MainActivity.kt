@@ -11,10 +11,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            // Wrap your app in MaterialTheme + Surface
+
             MaterialTheme {
                 Surface {
-                    // Start the navigation graph
+
                     AppNavGraph()
                 }
             }

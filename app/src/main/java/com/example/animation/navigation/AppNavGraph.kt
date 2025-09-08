@@ -14,19 +14,17 @@ import com.example.animation.SizeScreen
 import com.example.animation.TextScreen
 import com.example.animation.VisibilityScreen
 
-
 @Composable
 fun AppNavGraph() {
     val navController = rememberNavController()
-    NavHost(navController = navController, startDestination = "home") {
-        composable("home") { HomeScreen(navController) }
-        composable("visibility") { VisibilityScreen() }
-        composable("lookfeel") { LookFeelScreen() }
-        composable("size") { SizeScreen() }
-        composable("text") { TextScreen() }
-        composable("content") { ContentScreen() }
-        composable("navigationAnim") { NavigationAnimScreen() }
-        composable("infinite") { InfiniteScreen() }
-
+    NavHost(navController = navController, startDestination = Screen.Home.route) {
+        composable(Screen.Home.route) { HomeScreen(navController) }
+        composable(Screen.Visibility.route) { VisibilityScreen() }
+        composable(Screen.LookFeel.route) { LookFeelScreen() }
+        composable(Screen.Size.route) { SizeScreen() }
+        composable(Screen.Text.route) { TextScreen() }
+        composable(Screen.Content.route) { ContentScreen() }
+        composable(Screen.NavigationAnim.route) { NavigationAnimScreen() }
+        composable(Screen.Infinite.route) { InfiniteScreen() }
     }
 }

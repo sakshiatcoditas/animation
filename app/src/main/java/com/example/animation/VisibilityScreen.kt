@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -23,7 +24,7 @@ fun VisibilityScreen() {
         .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        Text("AnimatedVisibility (removes from composition)", style = androidx.compose.material3.MaterialTheme.typography.titleMedium)
+        Text("AnimatedVisibility (removes from composition)", style = MaterialTheme.typography.titleMedium)
 
         var visible by remember { mutableStateOf(true) }
 
@@ -62,6 +63,7 @@ fun VisibilityScreen() {
                 .background(Color(0xFF8BC34A)),
             contentAlignment = Alignment.Center
         ) {
+
             Text("I fade")
         }
     }
